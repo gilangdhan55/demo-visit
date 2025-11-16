@@ -16,8 +16,8 @@ const PORT = process.env.PORT || 3227;
 const app = express();
 const appCore = coreController.getInstance();
 app.use(shield);
-
 app.use(express.json());
+
 app.use(express.urlencoded({ extended: true }));
 
 if(!fs.existsSync(path.join(__dirname, '../public'))){
@@ -37,8 +37,32 @@ app.get("/", (req, res) => {
 })
 
 
+app.use((err, req, res, next) => {
+  // Tangkap error JSON
+  if (
+    err instanceof SyntaxError &&
+    err.status === 400 &&
+    err.body
+  ) {
+    console.error("JSON parse error:", err.message);
+    return res.status(400).json({
+      error: "Invalid JSON format",
+      status: false
+    });
+  }
 
+  // Error lain
+  console.error("Unexpected error:", err);
+  res.status(500).json({
+    error: "Internal Server Error",
+    status: false
+  });
+});
+ 
 app.post("/save-demo", (req, res) =>  appCore.saveDemo(req, res));
+app.get("/get-demo/:id", (req, res) => appCore.getDemoVisit(req, res));
+app.post("/get-demo/:id/detail", (req, res) => appCore.getDemoVisitDetail(req, res));
+
 // app.post("/save-demo", (req, res) => {
 //     const data = {...req.body, code: generateDemoCode(req.body.pic_sales, req.body.demo_date)};
 //     return res.status(200).json({

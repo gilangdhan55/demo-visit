@@ -29,3 +29,9 @@ export function generateDemoCode(picSales, demoDate) {
 
     return `${pic.substr(0,2)}/${month}/${year}/${demoDateFormatted}/${createdAt}`;
 }
+
+// yyyy-mm-dd
+export const isValidDate = (d) =>
+  /^\d{4}-\d{2}-\d{2}$/.test(d) &&
+  !isNaN(new Date(d).getTime()) &&
+  d === new Date(d).toISOString().slice(0, 10);

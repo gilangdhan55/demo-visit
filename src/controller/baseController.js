@@ -4,7 +4,7 @@ class BaseController {
     }
 
     sendResponse(res, data, message = 'Success', status = true) {
-        return res.status(200).json({
+       res.status(200).json({
             message,
             data,
             status
@@ -21,7 +21,7 @@ class BaseController {
             response.data = data;
         }
 
-        return res.status(statusCode).json(response);
+       res.status(statusCode).json(response);
     }
 
     sendView(res, data, view) {
